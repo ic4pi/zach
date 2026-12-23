@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Button } from '@/components/ui/button';
 import { Instagram, Youtube, Mail, MessageCircle } from 'lucide-react';
-import { emailAddress } from '@/data/siteData';
+import { useSiteSettings } from '@/hooks/useSiteData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,6 +11,8 @@ export function ClosingSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const polaroidsRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const { settings } = useSiteSettings();
+  const contactEmail = settings.contactEmail || 'tourettesinc@gmail.com';
 
   useEffect(() => {
     if (!sectionRef.current) return;
@@ -80,11 +82,11 @@ export function ClosingSection() {
   }, []);
 
   const socialLinks = [
-    { icon: Instagram, label: 'Instagram', href: '#' },
-    { icon: Youtube, label: 'YouTube', href: '#' },
-    { icon: MessageCircle, label: 'TikTok', href: '#' },
-    { icon: Mail, label: 'Email', href: `mailto:${emailAddress}` },
-  ];
+    { icon: Instagram, label: 'Instagram', href: settings.instagramUrl },
+    { icon: Youtube, label: 'YouTube', href: settings.youtubeUrl },
+    { icon: MessageCircle, label: 'TikTok', href: settings.tiktokUrl },
+    { icon: Mail, label: 'Email', href: `mailto:${contactEmail}` },
+  ].filter((link) => Boolean(link.href));
 
   return (
     <section
@@ -154,7 +156,7 @@ export function ClosingSection() {
           <div className="animate-item">
             <Button
               className="btn-primary"
-              onClick={() => window.location.href = `mailto:${emailAddress}`}
+              onClick={() => window.location.href = `mailto:${contactEmail}`}
             >
               <Mail className="w-5 h-5 mr-2" />
               Get in Touch

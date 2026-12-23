@@ -65,6 +65,16 @@ export function AdminDashboard({ isOpen, onClose }: AdminDashboardProps) {
   const [products, setProducts] = useState<Product[]>([]);
   const [messages, setMessages] = useState<InboxMessage[]>([]);
   const [cashAppTagDraft, setCashAppTagDraft] = useState('');
+  const [contactDraft, setContactDraft] = useState({
+    contactEmail: '',
+    bookingEmail: '',
+    location: '',
+    patreonUrl: '',
+    instagramUrl: '',
+    tiktokUrl: '',
+    youtubeUrl: '',
+    twitchUrl: '',
+  });
   const [busy, setBusy] = useState(false);
   const [merchizeLabel, setMerchizeLabel] = useState('Smart Peoples');
   const [merchizeResults, setMerchizeResults] = useState<MerchizeCatalogProduct[]>([]);
@@ -88,6 +98,16 @@ export function AdminDashboard({ isOpen, onClose }: AdminDashboardProps) {
       setProducts(productsData);
       const { settings: s } = await adminApi.get(token, 'settings');
       setCashAppTagDraft(s.cashAppTag || '');
+      setContactDraft({
+        contactEmail: s.contactEmail || '',
+        bookingEmail: s.bookingEmail || '',
+        location: s.location || '',
+        patreonUrl: s.patreonUrl || '',
+        instagramUrl: s.instagramUrl || '',
+        tiktokUrl: s.tiktokUrl || '',
+        youtubeUrl: s.youtubeUrl || '',
+        twitchUrl: s.twitchUrl || '',
+      });
       const { messages: m } = await adminApi.get(token, 'messages');
       setMessages(m || []);
     } catch (err) {
@@ -412,6 +432,18 @@ export function AdminDashboard({ isOpen, onClose }: AdminDashboardProps) {
     setBusy(true);
     try {
       await adminApi.call(authToken, 'update-settings', { cashAppTag: cashAppTagDraft });
+      alert('Saved.');
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Failed to save');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSaveContactSettings = async () => {
+    setBusy(true);
+    try {
+      await adminApi.call(authToken, 'update-settings', contactDraft);
       alert('Saved.');
     } catch (err) {
       alert(err instanceof Error ? err.message : 'Failed to save');
@@ -895,6 +927,97 @@ export function AdminDashboard({ isOpen, onClose }: AdminDashboardProps) {
               </div>
 
               <Button onClick={handleSaveCashAppTag} className="btn-primary" disabled={busy}>
+                <Save className="w-4 h-4 mr-2" />
+                Save
+              </Button>
+            </div>
+
+            <div className="mt-8 space-y-4 max-w-md">
+              <h3 className="font-bold text-lg">Contact &amp; Socials</h3>
+
+              <div className="space-y-2">
+                <Label htmlFor="contactEmail">Contact email</Label>
+                <Input
+                  id="contactEmail"
+                  value={contactDraft.contactEmail}
+                  onChange={(e) => setContactDraft({ ...contactDraft, contactEmail: e.target.value })}
+                  placeholder="you@example.com"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="bookingEmail">Booking email</Label>
+                <Input
+                  id="bookingEmail"
+                  value={contactDraft.bookingEmail}
+                  onChange={(e) => setContactDraft({ ...contactDraft, bookingEmail: e.target.value })}
+                  placeholder="bookings@example.com"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="location">Location</Label>
+                <Input
+                  id="location"
+                  value={contactDraft.location}
+                  onChange={(e) => setContactDraft({ ...contactDraft, location: e.target.value })}
+                  placeholder="City, State"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-2">
+                  <Label htmlFor="patreonUrl">Patreon</Label>
+                  <Input
+                    id="patreonUrl"
+                    value={contactDraft.patreonUrl}
+                    onChange={(e) => setContactDraft({ ...contactDraft, patreonUrl: e.target.value })}
+                    placeholder="https://patreon.com/..."
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="instagramUrl">Instagram</Label>
+                  <Input
+                    id="instagramUrl"
+                    value={contactDraft.instagramUrl}
+                    onChange={(e) => setContactDraft({ ...contactDraft, instagramUrl: e.target.value })}
+                    placeholder="https://instagram.com/..."
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="tiktokUrl">TikTok</Label>
+                  <Input
+                    id="tiktokUrl"
+                    value={contactDraft.tiktokUrl}
+                    onChange={(e) => setContactDraft({ ...contactDraft, tiktokUrl: e.target.value })}
+                    placeholder="https://tiktok.com/@..."
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="youtubeUrl">YouTube</Label>
+                  <Input
+                    id="youtubeUrl"
+                    value={contactDraft.youtubeUrl}
+                    onChange={(e) => setContactDraft({ ...contactDraft, youtubeUrl: e.target.value })}
+                    placeholder="https://youtube.com/@..."
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="twitchUrl">Twitch</Label>
+                  <Input
+                    id="twitchUrl"
+                    value={contactDraft.twitchUrl}
+                    onChange={(e) => setContactDraft({ ...contactDraft, twitchUrl: e.target.value })}
+                    placeholder="https://twitch.tv/..."
+                  />
+                </div>
+              </div>
+
+              <p className="text-xs text-muted-foreground">
+                Social links only show in the footer once filled in — leave any blank to hide it.
+              </p>
+
+              <Button onClick={handleSaveContactSettings} className="btn-primary" disabled={busy}>
                 <Save className="w-4 h-4 mr-2" />
                 Save
               </Button>

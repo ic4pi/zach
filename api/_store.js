@@ -29,7 +29,17 @@ const DEFAULTS = {
   videos: [],
   photos: [],
   messages: [],
-  settings: { cashAppTag: '$TourettesInc' },
+  settings: {
+    cashAppTag: '$TourettesInc',
+    contactEmail: 'tourettesinc@gmail.com',
+    bookingEmail: 'tourettesinc@gmail.com',
+    location: 'San Antonio, Texas',
+    patreonUrl: '',
+    instagramUrl: '',
+    tiktokUrl: '',
+    youtubeUrl: '',
+    twitchUrl: '',
+  },
   auth: { password: 'TOURETTES2026', isDefault: true },
 };
 
