@@ -116,11 +116,6 @@ export function HeroSection() {
           <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-7xl tracking-tight leading-none drop-shadow-lg">
             <span className="text-white">MEET</span> <span className="text-primary">ZACHARIAH</span>
           </h1>
-          <img
-            src="/swear-jar-productions-logo.png"
-            alt="Swear Jar Productions — Swear to fill jars. Sworn to fill seats."
-            className="h-14 sm:h-16 lg:h-20 w-auto mx-auto mt-3"
-          />
         </div>
 
         {/* Video Gallery - Main Feature */}
