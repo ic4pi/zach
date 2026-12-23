@@ -116,7 +116,7 @@ export function ProductsSection() {
   const activismRef = useRef<HTMLDivElement>(null);
   const funnyRef = useRef<HTMLDivElement>(null);
   const accessoriesRef = useRef<HTMLDivElement>(null);
-  const { products, loading } = useProducts();
+  const { products } = useProducts();
 
   // Apparel splits into two sections by series - Tourette's activism designs
   // and no-category funny designs. Accessories aren't part of either series.

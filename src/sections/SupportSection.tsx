@@ -1,17 +1,12 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Button } from '@/components/ui/button';
-import { Heart, Coffee, ExternalLink } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { useSiteSettings } from '@/hooks/useSiteData';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface SupportSectionProps {
-  onDonateClick?: () => void;
-}
-
-export function SupportSection({ onDonateClick: _onDonateClick }: SupportSectionProps) {
+export function SupportSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const { settings } = useSiteSettings();

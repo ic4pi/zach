@@ -463,10 +463,10 @@ export function AdminDashboard({ isOpen, onClose }: AdminDashboardProps) {
             </DialogTitle>
             <DialogDescription>
               Enter the site password to access the admin dashboard
-              <div className="text-xs text-muted-foreground mt-2">
-                💡 Pro tip: Use <kbd className="px-1 py-0.5 bg-muted rounded text-xs">Ctrl+Shift+D</kbd> to open admin from any page
-              </div>
             </DialogDescription>
+            <div className="text-xs text-muted-foreground mt-2">
+              💡 Pro tip: Use <kbd className="px-1 py-0.5 bg-muted rounded text-xs">Ctrl+Shift+D</kbd> to open admin from any page
+            </div>
           </DialogHeader>
 
           <div className="space-y-4 pt-4">

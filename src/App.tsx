@@ -25,21 +25,14 @@ function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  // Admin state
-  const [isAdminOpen, setIsAdminOpen] = useState(false);
+  // Admin state - opens immediately if loaded at /dash, without a mount-effect render flash
+  const [isAdminOpen, setIsAdminOpen] = useState(() => window.location.pathname === '/dash');
 
   // Donate modal state
   const [isDonateOpen, setIsDonateOpen] = useState(false);
 
   // Booking modal state
   const [isBookingOpen, setIsBookingOpen] = useState(false);
-
-  // Check for /dash route
-  useEffect(() => {
-    if (window.location.pathname === '/dash') {
-      setIsAdminOpen(true);
-    }
-  }, []);
 
   // Simple admin shortcut: Ctrl+Shift+D
   useEffect(() => {
@@ -153,7 +146,7 @@ function App() {
             <HeroSection />
             <ProductsSection />
             <AboutSection onDonateClick={() => setIsDonateOpen(true)} onBookClick={() => setIsBookingOpen(true)} />
-            <SupportSection onDonateClick={() => setIsDonateOpen(true)} />
+            <SupportSection />
             <PhotosSection />
             <ClosingSection />
           </>
